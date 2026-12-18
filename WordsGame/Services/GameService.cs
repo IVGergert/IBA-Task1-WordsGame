@@ -43,9 +43,11 @@ public static class GameService
         return AskSourceWord(language, author);
     }
     
-    private static string AskWord(GameState state)
+    private static string AskWord(GameState state, DateTime deadline)
     {
-        ConsoleService.ShowTimeLeft(state.Language, 60);
+        
+        var secondLeft = (int)Math.Ceiling((deadline - DateTime.Now).TotalSeconds);
+        ConsoleService.ShowTimeLeft(state.Language, secondLeft);
         
         var inputWord = ConsoleService.InputWord(state.Language);
         var error = ValidationService.ValidateWord(inputWord, state);
@@ -53,16 +55,32 @@ public static class GameService
         if (error is null) return inputWord;
         
         ConsoleService.ShowError(state.Language, error);
-        return AskWord(state);
+        return AskWord(state, deadline);
     }
     
     private static void PlayGame(GameState state)
     {
-        
-        //TODO: Реализовать таймер на ответ
         ConsoleService.ShowTurn(state);
+        ConsoleService.ShowSourceWord(state);
         
-        var word = AskWord(state);     
+        var deadline = DateTime.Now.AddSeconds(GameConstants.TurnSeconds);
+
+        var timer = new System.Timers.Timer(GameConstants.TurnSeconds * 1000)
+        {
+            AutoReset = false
+        };
+
+        timer.Elapsed += (_, _) =>
+        {
+            ConsoleService.ShowTimeUp(state);
+            ConsoleService.ShowResults(state);
+            Environment.Exit(0);
+        };
+        timer.Start();
+        
+        var word = AskWord(state, deadline);     
+        
+        timer.Dispose();
         
         ConsoleService.ShowAcceptedWord(state.CurrentPlayer, word);  
         

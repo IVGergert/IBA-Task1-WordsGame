@@ -66,8 +66,14 @@ public static class ConsoleService
             GameConstants.MinWordLength));
     }
     
+    public static void ShowSourceWord(GameState state)
+    {
+        Console.WriteLine(LocalizationService.GetString(state.Language, "SourceWordInfo", state.SourceWord));
+    }
+
     public static void ShowTurn(GameState state)
     {
+        Console.WriteLine();
         Console.WriteLine(LocalizationService.GetString(state.Language, "TurnInfo", state.CurrentPlayer.Name));
     }
 
@@ -85,6 +91,15 @@ public static class ConsoleService
     {
         Console.WriteLine();
         Console.WriteLine(LocalizationService.GetString(state.Language, "TimeUp", state.CurrentPlayer.Name));
+    }
+
+    public static void ShowResults(GameState state)
+    {
+        Console.WriteLine();
+        Console.WriteLine(LocalizationService.GetString(state.Language, "Winner", state.OtherPlayer.Name));
+
+        var words = state.UsedWords.Count == 0 ? "-" : string.Join(", ", state.UsedWords);
+        Console.WriteLine(LocalizationService.GetString(state.Language, "WordsList", words));
     }
     
     private static string CleanWord(string? input) => (input ?? string.Empty).Trim().ToLowerInvariant();

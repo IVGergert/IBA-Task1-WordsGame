@@ -64,4 +64,10 @@
     <data name="TimeUp" xml:space="preserve">
     <value>Время вышло! {0} проигрывает.</value>
   </data>
+    <data name="Winner" xml:space="preserve">
+    <value>Победитель: {0}</value>
+  </data>
+    <data name="WordsList" xml:space="preserve">
+    <value>Слова: {0}</value>
+  </data>
 </root>

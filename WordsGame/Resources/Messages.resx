@@ -64,4 +64,10 @@
     <data name="TimeUp" xml:space="preserve">
     <value>Time is up! {0} loses.</value>
   </data>
+    <data name="Winner" xml:space="preserve">
+    <value>Winner: {0}</value>
+  </data>
+    <data name="WordsList" xml:space="preserve">
+    <value>Words: {0}</value>
+  </data>
 </root>
