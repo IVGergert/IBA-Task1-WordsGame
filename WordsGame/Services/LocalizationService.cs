@@ -5,11 +5,7 @@ using WordsGame.Models;
 namespace WordsGame.Services;
 
 public class LocalizationService
-{
-    private static readonly ResourceManager Resources = new(
-        "WordsGame.Resources.Messages",
-        typeof(LocalizationService).Assembly);
-
+{ 
     public static string GetString(Language language, string key, params object[] args)
     {
         var cultureInfo = language switch
@@ -22,4 +18,8 @@ public class LocalizationService
         var message = Resources.GetString(key, cultureInfo) ?? $"[{key}]";
         return string.Format(cultureInfo, message, args);
     }
+    
+    private static readonly ResourceManager Resources = new(
+        "WordsGame.Resources.Messages", 
+        typeof(LocalizationService).Assembly);
 }

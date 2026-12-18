@@ -2,6 +2,7 @@
 
 public record GameState(
     string SourceWord,
+    IReadOnlyDictionary<char, int> sourceCountLetters,
     List<string> UsedWords,
     User Player1,
     User Player2,

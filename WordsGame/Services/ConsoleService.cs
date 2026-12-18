@@ -17,7 +17,7 @@ public static class ConsoleService
             case "2": return Language.English;
         }
         
-        Console.Write(LocalizationService.GetString(Language.English, "InvalidChoice"));
+        Console.WriteLine(LocalizationService.GetString(Language.English, "InvalidChoice"));
         return InputLanguage();
     }
 
@@ -44,15 +44,15 @@ public static class ConsoleService
         
         return CleanWord(Console.ReadLine());
     }
-    
+
     public static string InputWord(Language language)
     {
-        Console.WriteLine(LocalizationService.GetString(
-            language, 
-            "EnterWord", 
+        Console.Write(LocalizationService.GetString(
+            language,
+            "EnterWord",
             GameConstants.MinWordLength)
         );
-        
+
         return CleanWord(Console.ReadLine());
     }
     
@@ -66,10 +66,25 @@ public static class ConsoleService
             GameConstants.MinWordLength));
     }
     
-    public static void ShowGameStart(GameState state)
+    public static void ShowTurn(GameState state)
     {
-        Console.WriteLine(LocalizationService.GetString(state.Language, "SourceWordInfo", state.SourceWord));
-        Console.WriteLine(LocalizationService.GetString(state.Language, "FirstTurnInfo", state.CurrentPlayer.Name));
+        Console.WriteLine(LocalizationService.GetString(state.Language, "TurnInfo", state.CurrentPlayer.Name));
+    }
+
+    public static void ShowAcceptedWord(User player, string word)
+    {
+        Console.WriteLine($"{player.Name}: {word}");
+    }
+    
+    public static void ShowTimeLeft(Language language, int seconds)
+    {
+        Console.WriteLine(LocalizationService.GetString(language, "TimeLeft", seconds));
+    }
+
+    public static void ShowTimeUp(GameState state)
+    {
+        Console.WriteLine();
+        Console.WriteLine(LocalizationService.GetString(state.Language, "TimeUp", state.CurrentPlayer.Name));
     }
     
     private static string CleanWord(string? input) => (input ?? string.Empty).Trim().ToLowerInvariant();

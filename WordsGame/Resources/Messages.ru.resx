@@ -17,7 +17,7 @@
     <value>Выберите язык / Choose language (1 - Русский, 2 - English): </value>
   </data>
     <data name="InvalidChoice" xml:space="preserve">
-    <value>Введите 1 или 2 / Enter 1 or 2</value>
+    <value>Ошибка / Error: Введите 1 или 2 / Enter 1 or 2</value>
   </data>
     <data name="EnterName" xml:space="preserve">
     <value>Игрок {0}, введите имя: </value>
@@ -26,36 +26,42 @@
     <value>{0}, введите исходное слово ({1}-{2} букв): </value>
   </data>
     <data name="ErrorEmpty" xml:space="preserve">
-    <value>Поле не может быть пустым</value>
+    <value>Ошибка: Поле не может быть пустым</value>
   </data>
     <data name="ErrorNotLetters" xml:space="preserve">
-    <value>Используйте только буквы</value>
+    <value>Ошибка: Используйте только буквы</value>
   </data>
     <data name="ErrorLengthSourceWord" xml:space="preserve">
-    <value>Длина исходного слова должна быть от {0} до {1} букв</value>
+    <value>Ошибка: Длина исходного слова должна быть от {0} до {1} букв</value>
   </data>
     <data name="ErrorLengthWord" xml:space="preserve">
-    <value>Слово слишком короткое, минимальная длина: {2}</value>
+    <value>Ошибка: Слово должно быть минимум {2} буквы и не длиннее исходного слова</value>
   </data>
     <data name="ErrorSameAsSource" xml:space="preserve">
-    <value>Нельзя использовать исходное слово</value>
+    <value>Ошибка: Нельзя использовать исходное слово</value>
   </data>
     <data name="ErrorAlreadyUsed" xml:space="preserve">
-    <value>Это слово уже было</value>
+    <value>Ошибка: Это слово уже было</value>
   </data>
     <data name="ErrorInvalidLetters" xml:space="preserve">
-    <value>В слове есть буквы, которых нет в исходном слове</value>
+    <value>Ошибка: В слове есть буквы, которых нет в исходном слове</value>
   </data>
     <data name="ErrorTooMany" xml:space="preserve">
-    <value>Какая-то буква использована чаще, чем в исходном слове</value>
+    <value>Ошибка: Какая-то буква использована чаще, чем в исходном слове</value>
   </data>
     <data name="SourceWordInfo" xml:space="preserve">
     <value>Исходное слово: {0}</value>
   </data>
-    <data name="FirstTurnInfo" xml:space="preserve">
-    <value>Первым ходит: {0}</value>
-  </data>
     <data name="EnterWord" xml:space="preserve">
     <value>Введите слово (минимум {0} буквы): </value>
+  </data>
+    <data name="TurnInfo" xml:space="preserve">
+    <value>Ход: {0}</value>
+  </data>
+    <data name="TimeLeft" xml:space="preserve">
+    <value>Осталось: {0} сек</value>
+  </data>
+    <data name="TimeUp" xml:space="preserve">
+    <value>Время вышло! {0} проигрывает.</value>
   </data>
 </root>

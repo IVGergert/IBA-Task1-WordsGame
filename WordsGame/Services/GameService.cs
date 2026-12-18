@@ -1,17 +1,18 @@
+using WordsGame.Constants;
 using WordsGame.Models;
 
 namespace WordsGame.Services;
 
 public static class GameService
 {
-    public static void StartGame()
+    public static void Game()
     {
         var language = ConsoleService.InputLanguage();
         var player1 = CreateUser(language, 1);
         var player2 = CreateUser(language, 2);
         var state = CreateInitialState(player1, player2, language);
         
-        ConsoleService.ShowGameStart(state);
+        PlayGame(state);
     }
     
     private static User CreateUser(Language language, int number)
@@ -26,10 +27,9 @@ public static class GameService
         var firstPlayer = author == player1 ? player2 : player1;
         
         var sourceWord = AskSourceWord(language, author); 
+        var sourceCountLatters = ValidationService.GetLetterCounts(sourceWord);
         
-        //TODO: реализовать добавление слов в List
-        
-        return new GameState(sourceWord, new List<string>(), player1, player2, firstPlayer.Id, language);
+        return new GameState(sourceWord, sourceCountLatters,new List<string>(), player1, player2, firstPlayer.Id,language);
     }
     
     private static string AskSourceWord(Language language, User author)
@@ -43,14 +43,37 @@ public static class GameService
         return AskSourceWord(language, author);
     }
     
-    private static string AskWord(Language language)
+    private static string AskWord(GameState state)
     {
-        var inputWord = ConsoleService.InputWord(language);
-        var error = ValidationService.ValidateWord(inputWord);
-
+        ConsoleService.ShowTimeLeft(state.Language, 60);
+        
+        var inputWord = ConsoleService.InputWord(state.Language);
+        var error = ValidationService.ValidateWord(inputWord, state);
+        
         if (error is null) return inputWord;
         
-        ConsoleService.ShowError(language, error);
-        return AskWord(language);
+        ConsoleService.ShowError(state.Language, error);
+        return AskWord(state);
     }
+    
+    private static void PlayGame(GameState state)
+    {
+        
+        //TODO: Реализовать таймер на ответ
+        ConsoleService.ShowTurn(state);
+        
+        var word = AskWord(state);     
+        
+        ConsoleService.ShowAcceptedWord(state.CurrentPlayer, word);  
+        
+        var newState = state with                               
+        {
+            UsedWords = [.. state.UsedWords, word],
+            CurrentPlayerId = state.OtherPlayer.Id
+        };
+
+        PlayGame(newState);                                     
+    }
+    
+    
 }
