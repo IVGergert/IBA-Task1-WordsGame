@@ -32,7 +32,7 @@ public static class ConsoleService
         return InputName(language, number);
     }
 
-    public static string InputSourceWord(User author, Language language)
+    public static string InputSourceWord(Player author, Language language)
     {
         Console.Write(LocalizationService.GetString(
             language,
@@ -77,20 +77,9 @@ public static class ConsoleService
         Console.WriteLine(LocalizationService.GetString(state.Language, "TurnInfo", state.CurrentPlayer.Name));
     }
 
-    public static void ShowAcceptedWord(User player, string word)
+    public static void ShowAcceptedWord(Player player, string word)
     {
         Console.WriteLine($"{player.Name}: {word}");
-    }
-    
-    public static void ShowTimeLeft(Language language, int seconds)
-    {
-        Console.WriteLine(LocalizationService.GetString(language, "TimeLeft", seconds));
-    }
-
-    public static void ShowTimeUp(GameState state)
-    {
-        Console.WriteLine();
-        Console.WriteLine(LocalizationService.GetString(state.Language, "TimeUp", state.CurrentPlayer.Name));
     }
 
     public static void ShowResults(GameState state)
@@ -98,7 +87,7 @@ public static class ConsoleService
         Console.WriteLine();
         Console.WriteLine(LocalizationService.GetString(state.Language, "Winner", state.OtherPlayer.Name));
 
-        var words = state.UsedWords.Count == 0 ? "-" : string.Join(", ", state.UsedWords);
+        var words = state.UsedWordsByPlayer.Count == 0 ? "-" : string.Join(", ", state.UsedWordsByPlayer);
         Console.WriteLine(LocalizationService.GetString(state.Language, "WordsList", words));
     }
     

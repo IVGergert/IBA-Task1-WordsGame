@@ -27,20 +27,26 @@ public static class ValidationService
 
         if (word == state.SourceWord) return "ErrorSameAsSource";
 
-        if (state.UsedWords.Contains(word)) return "ErrorAlreadyUsed";
-        
-        var wordLetters = GetLetterCounts(word);
-
-        foreach (var letter in wordLetters)
+        if (state.UsedWordsByPlayer.Values
+            .Any(words => words.Contains(word)))
         {
-            if (!state.sourceCountLetters.ContainsKey(letter.Key)) return "ErrorInvalidLetters";
+            return "ErrorAlreadyUsedWord";
+        }
+        
+        var wordLetterCounts = CountLetters(word);
 
-            if (letter.Value > state.sourceCountLetters[letter.Key]) return "ErrorTooMany";
+        foreach (var letter in wordLetterCounts)
+        {
+            if (!state.SourceCountLetters.TryGetValue(letter.Key, out var availableCount)) return "ErrorInvalidLetters";
+
+            if (letter.Value > availableCount) return "ErrorTooMany";
         }
         
         return null;
     }
 
-    public static Dictionary<char, int> GetLetterCounts(string word) => 
-        word.GroupBy(c => c).ToDictionary(g => g.Key, g => g.Count());
+    public static Dictionary<char, int> CountLetters(string word) => 
+        word
+            .GroupBy(c => c)
+            .ToDictionary(group => group.Key, group => group.Count());
 }
