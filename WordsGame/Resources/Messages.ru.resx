@@ -40,7 +40,7 @@
     <data name="ErrorSameAsSource" xml:space="preserve">
     <value>Ошибка: Нельзя использовать исходное слово</value>
   </data>
-    <data name="ErrorAlreadyUsed" xml:space="preserve">
+    <data name="ErrorAlreadyUsedWord" xml:space="preserve">
     <value>Ошибка: Это слово уже было</value>
   </data>
     <data name="ErrorInvalidLetters" xml:space="preserve">
@@ -49,17 +49,8 @@
     <data name="ErrorTooMany" xml:space="preserve">
     <value>Ошибка: Какая-то буква использована чаще, чем в исходном слове</value>
   </data>
-    <data name="SourceWordInfo" xml:space="preserve">
-    <value>Исходное слово: {0}</value>
-  </data>
     <data name="EnterWord" xml:space="preserve">
     <value>Введите слово (минимум {0} буквы): </value>
-  </data>
-    <data name="TurnInfo" xml:space="preserve">
-    <value>Ход: {0}</value>
-  </data>
-    <data name="TimeLeft" xml:space="preserve">
-    <value>Осталось: {0} сек</value>
   </data>
     <data name="TimeUp" xml:space="preserve">
     <value>Время вышло! {0} проигрывает.</value>
@@ -69,5 +60,11 @@
   </data>
     <data name="WordsList" xml:space="preserve">
     <value>Слова: {0}</value>
+  </data>
+  <data name="TurnStatus" xml:space="preserve">
+    <value>Ход: {0} | Осталось: {1} сек | Исходное слово: {2}</value>
+  </data>
+  <data name="GameOver" xml:space="preserve">
+    <value>Конец игры</value>
   </data>
 </root>

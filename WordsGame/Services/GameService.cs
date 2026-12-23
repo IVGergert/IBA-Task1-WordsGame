@@ -1,3 +1,4 @@
+using WordsGame.Constants;
 using WordsGame.Models;
 
 namespace WordsGame.Services;
@@ -15,9 +16,13 @@ public static class GameService
             player1, 
             player2,
             language);
+
+        if (gameState is null) return;
         
+        Console.WriteLine();
         RunGameLoop(gameState);
     }
+    
     
     private static Player CreatePlayer(Language language, int id)
     {
@@ -25,7 +30,7 @@ public static class GameService
         return new Player(id, name);
     }
     
-    private static GameState CreateInitialGameState(Player player1, Player player2, Language language)
+    private static GameState? CreateInitialGameState(Player player1, Player player2, Language language)
     {
         var sourceWordAuthor = Random.Shared.Next(2) == 0 
             ? player1 
@@ -35,7 +40,10 @@ public static class GameService
             ? player2 
             : player1;
         
-        var sourceWord = ReadSourceWord(language, sourceWordAuthor); 
+        var sourceWord = ReadSourceWord(language, sourceWordAuthor);
+        
+        if (sourceWord is null) return null;
+
         var sourceLetterCounts = ValidationService.CountLetters(sourceWord);
 
         var usedWordsByPlayer = new Dictionary<int, IReadOnlyList<string>>
@@ -54,28 +62,17 @@ public static class GameService
             language);
     }
     
-    private static string ReadSourceWord(Language language, Player author)
+    private static string? ReadSourceWord(Language language, Player author)
     {
         while (true)
         {
             var sourceWord = ConsoleService.InputSourceWord(author, language);
-            var validationError  = ValidationService.ValidateSourceWord(sourceWord);
+            if (sourceWord is null) return null;
 
+            var validationError = ValidationService.ValidateSourceWord(sourceWord);
             if (validationError is null) return sourceWord;
+            
             ConsoleService.ShowError(language, validationError);
-        }
-    }
-    
-    private static string ReadWord(GameState state)
-    {
-        while (true)
-        {
-            var word = ConsoleService.InputWord(state.Language);
-            var errorValidateWord = ValidationService.ValidateWord(word, state);
-        
-            if (errorValidateWord is null) return word;
-        
-            ConsoleService.ShowError(state.Language, errorValidateWord);
         }
     }
 
@@ -83,39 +80,59 @@ public static class GameService
     {
         while (true)
         {
-            ConsoleService.ShowTurn(state);
-            ConsoleService.ShowSourceWord(state);
-            
-            var word = ReadWord(state);     
-        
-            ConsoleService.ShowAcceptedWord(state.CurrentPlayer, word);  
-        
-            state = state with                               
+            var word = ReadWord(state);
+            if (word is null)
             {
-                UsedWordsByPlayer = AddWordToPlayerHistory(
-                    state.UsedWordsByPlayer,
-                    state.CurrentPlayer.Id, 
-                    word), 
-                
-                CurrentPlayerId = state.OtherPlayer.Id
-            };
+                ConsoleService.ShowGameOver(state);
+                return;
+            }
+
+            ConsoleService.ShowAcceptedWord(state.CurrentPlayer, word);
+            state = MoveToNextTurn(state, word);
         }
     }
-    
-    private static IReadOnlyDictionary<int, IReadOnlyList<string>> AddWordToPlayerHistory( 
-        IReadOnlyDictionary<int, IReadOnlyList<string>> usedWordsByPlayer, 
-        int playerId, 
-        string word)
+
+    private static string? ReadWord(GameState state)
     {
-   
-        var updatedHistory = usedWordsByPlayer.ToDictionary(
-            entry => entry.Key,
-            entry => entry.Value);
+        var deadline = DateTime.UtcNow.AddSeconds(GameConstants.TurnSeconds);
+        
+        using var cancellationToken = new CancellationTokenSource();
+        using var timer = new System.Timers.Timer(GameConstants.TurnSeconds * 1000.0)
+        {
+            AutoReset = false
+        };
 
-        updatedHistory[playerId] = [.. updatedHistory[playerId], word];
+        timer.Elapsed += (_, _) => cancellationToken.Cancel();
+        timer.Start();
 
-        return updatedHistory;
+        while (!cancellationToken.IsCancellationRequested)
+        {
+            var secondsLeft = (int)Math.Ceiling((deadline - DateTime.UtcNow).TotalSeconds);
+            ConsoleService.ShowTurn(state,  secondsLeft);
+            
+            var word = ConsoleService.InputWord(state.Language, cancellationToken.Token);
+            if (word is null) return null;
+            
+            var validationError = ValidationService.ValidateWord(word, state);
+            if (validationError is null) return word;
+            
+            ConsoleService.ShowError(state.Language, validationError);
+        }
+
+        return null;
     }
     
-    
+    private static GameState MoveToNextTurn(GameState state, string word)
+    {
+        var updatedHistory = state.UsedWordsByPlayer.ToDictionary(e => e.Key, e => e.Value);
+        updatedHistory[state.CurrentPlayerId] = [.. updatedHistory[state.CurrentPlayerId], word];
+        
+        return state with
+        {
+            UsedWordsByPlayer = updatedHistory,
+            CurrentPlayerId = state.OtherPlayer.Id
+        };
+    }
+
+
 }

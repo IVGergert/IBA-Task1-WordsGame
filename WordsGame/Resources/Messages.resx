@@ -37,7 +37,7 @@
     <data name="ErrorLengthWord" xml:space="preserve">
     <value>Error: The word must be at least {2} letters and no longer than the source word</value>
   </data>
-    <data name="ErrorSameAsSourceWord" xml:space="preserve">
+    <data name="ErrorSameAsSource" xml:space="preserve">
     <value>Error: You cannot use the source word</value>
   </data>
     <data name="ErrorAlreadyUsedWord" xml:space="preserve">
@@ -49,17 +49,8 @@
     <data name="ErrorTooMany" xml:space="preserve">
     <value>Error: A letter is used more times than in the source word</value>
   </data>
-    <data name="SourceWordInfo" xml:space="preserve">
-    <value>Source word: {0}</value>
-  </data>
     <data name="EnterWord" xml:space="preserve">
     <value>Enter a word (minimum {0} letters): </value>
-  </data>
-    <data name="TurnInfo" xml:space="preserve">
-    <value>Turn: {0}</value>
-  </data>
-    <data name="TimeLeft" xml:space="preserve">
-    <value>Time left: {0} s</value>
   </data>
     <data name="TimeUp" xml:space="preserve">
     <value>Time is up! {0} loses.</value>
@@ -69,5 +60,11 @@
   </data>
     <data name="WordsList" xml:space="preserve">
     <value>Words: {0}</value>
+  </data>
+  <data name="TurnStatus" xml:space="preserve">
+    <value>Turn: {0} | Time left: {1} sec | Source word: {2}</value>
+  </data>
+  <data name="GameOver" xml:space="preserve">
+    <value>Game over</value>
   </data>
 </root>

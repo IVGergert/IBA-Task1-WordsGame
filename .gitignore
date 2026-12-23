@@ -2,6 +2,11 @@ bin/
 obj/
 .vs/
 /packages/
+*.user
+*.DotSettings.user
 .idea
 riderModule.iml
 /_ReSharper.Caches/
+
+
+*.DotSettings.user

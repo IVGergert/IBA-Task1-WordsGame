@@ -46,7 +46,6 @@ public static class ValidationService
     }
 
     public static Dictionary<char, int> CountLetters(string word) => 
-        word
-            .GroupBy(c => c)
+        word.GroupBy(c => c)
             .ToDictionary(group => group.Key, group => group.Count());
 }
