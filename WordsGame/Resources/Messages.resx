@@ -58,13 +58,25 @@
     <data name="Winner" xml:space="preserve">
     <value>Winner: {0}</value>
   </data>
-    <data name="WordsList" xml:space="preserve">
-    <value>Words: {0}</value>
-  </data>
   <data name="TurnStatus" xml:space="preserve">
     <value>Turn: {0} | Time left: {1} sec | Source word: {2}</value>
   </data>
-  <data name="GameOver" xml:space="preserve">
-    <value>Game over</value>
+  <data name="PlayersWords" xml:space="preserve">
+    <value>Players' words:</value>
   </data>
+  <data name="GameOverTitle" xml:space="preserve">
+    <value>Game Over</value>
+  </data>
+  <data name="AcceptedWord" xml:space="preserve">
+    <value>{0} entered the word: {1}</value>
+  </data>
+    <data name="InputEnded" xml:space="preserve">
+  <value>Input ended. Game stopped.</value>
+</data>
+    <data name="IoError" xml:space="preserve">
+  <value>I/O error: {0}</value>
+</data>
+    <data name="UnexpectedError" xml:space="preserve">
+  <value>Unexpected error: {0}</value>
+</data>
 </root>

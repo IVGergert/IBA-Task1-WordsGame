@@ -58,13 +58,25 @@
     <data name="Winner" xml:space="preserve">
     <value>Победитель: {0}</value>
   </data>
-    <data name="WordsList" xml:space="preserve">
-    <value>Слова: {0}</value>
-  </data>
   <data name="TurnStatus" xml:space="preserve">
     <value>Ход: {0} | Осталось: {1} сек | Исходное слово: {2}</value>
   </data>
-  <data name="GameOver" xml:space="preserve">
+  <data name="PlayersWords" xml:space="preserve">
+    <value>Слова игроков:</value>
+  </data>
+  <data name="GameOverTitle" xml:space="preserve">
     <value>Конец игры</value>
   </data>
+  <data name="AcceptedWord" xml:space="preserve">
+    <value>{0} ввёл слово: {1}</value>
+  </data>
+    <data name="InputEnded" xml:space="preserve">
+  <value>Ввод был завершён. Игра остановлена.</value>
+</data>
+    <data name="IoError" xml:space="preserve">
+  <value>Ошибка ввода-вывода: {0}</value>
+</data>
+    <data name="UnexpectedError" xml:space="preserve">
+  <value>Непредвиденная ошибка: {0}</value>
+</data>
 </root>

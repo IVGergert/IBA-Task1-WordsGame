@@ -7,6 +7,3 @@ obj/
 .idea
 riderModule.iml
 /_ReSharper.Caches/
-
-
-*.DotSettings.user

@@ -1,51 +1,61 @@
 ﻿using WordsGame.Constants;
+using WordsGame.Exceptions;
 using WordsGame.Models;
 
 namespace WordsGame.Services;
 
 public static class ValidationService
-{ 
-    public static string? ValidateSourceWord(string sourceWord)
+{
+    public static void ValidateSourceWord(string sourceWord)
     {
-        if (sourceWord.Length == 0) return "ErrorEmpty";
-        
-        if (!sourceWord.All(char.IsLetter)) return "ErrorNotLetters";
-        
-        if (sourceWord.Length < GameConstants.MinSourceWordLength || 
-            sourceWord.Length > GameConstants.MaxSourceWordLength) return "ErrorLengthSourceWord";
-        
-        return null;
+        if (sourceWord.Length == 0) throw new ValidationException(ValidationError.Empty);
+
+        if (!sourceWord.All(char.IsLetter)) throw new ValidationException(ValidationError.NotLetters);
+
+        if (sourceWord.Length < GameConstants.MinSourceWordLength ||
+            sourceWord.Length > GameConstants.MaxSourceWordLength)
+        {
+            throw new ValidationException(ValidationError.LengthSourceWord);
+        }
     }
-    public static string? ValidateWord(string word, GameState state)
+
+    public static void ValidateWord(string word, GameState state)
     {
-        if (word.Length == 0) return "ErrorEmpty";
-        
-        if (!word.All(char.IsLetter)) return "ErrorNotLetters";
-        
-        if (word.Length < GameConstants.MinWordLength || 
-            word.Length > state.SourceWord.Length) return "ErrorLengthWord";
+        if (word.Length == 0) throw new ValidationException(ValidationError.Empty);
 
-        if (word == state.SourceWord) return "ErrorSameAsSource";
+        if (!word.All(char.IsLetter)) throw new ValidationException(ValidationError.NotLetters);
 
-        if (state.UsedWordsByPlayer.Values
+        if (word.Length < GameConstants.MinWordLength || word.Length > state.SourceWord.Length)
+        {
+            throw new ValidationException(ValidationError.LengthWord);
+        }
+
+        if (word == state.SourceWord) throw new ValidationException(ValidationError.SameAsSource);
+
+        if (state.UsedWordsByPlayer
+            .Values
             .Any(words => words.Contains(word)))
         {
-            return "ErrorAlreadyUsedWord";
+            throw new ValidationException(ValidationError.AlreadyUsedWord);
         }
-        
+
         var wordLetterCounts = CountLetters(word);
 
         foreach (var letter in wordLetterCounts)
         {
-            if (!state.SourceCountLetters.TryGetValue(letter.Key, out var availableCount)) return "ErrorInvalidLetters";
+            if (!state.SourceCountLetters.TryGetValue(letter.Key, out var availableCount))
+            {
+                throw new ValidationException(ValidationError.InvalidLetters);
+            }
 
-            if (letter.Value > availableCount) return "ErrorTooMany";
+            if (letter.Value > availableCount)
+            {
+                throw new ValidationException(ValidationError.TooMany);
+            }
         }
-        
-        return null;
     }
 
-    public static Dictionary<char, int> CountLetters(string word) => 
+    public static Dictionary<char, int> CountLetters(string word) =>
         word.GroupBy(c => c)
             .ToDictionary(group => group.Key, group => group.Count());
 }
