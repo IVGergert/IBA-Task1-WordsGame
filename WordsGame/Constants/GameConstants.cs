@@ -1,5 +1,6 @@
 ﻿namespace WordsGame.Constants;
 
+/// <summary>Числовые параметры игры.</summary>
 public static class GameConstants
 {
     public const int MinSourceWordLength = 8;

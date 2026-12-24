@@ -4,10 +4,13 @@ using WordsGame.Models;
 
 namespace WordsGame.Services;
 
+/// <summary>Управляет партией: ввод, таймер хода, проверка слов и смена игроков.</summary>
 public static class GameService
 {
+    /// <summary>Язык текущей партии; нужен Program.cs для сообщений об ошибках верхнего уровня.</summary>
     public static Language CurrentLanguage { get; private set; } = Language.English;
 
+    /// <summary>Запускает партию: выбор языка, создание игроков, исходное слово и игровой цикл.</summary>
     public static void StartGame()
     {
         var language = ConsoleService.InputLanguage();
@@ -17,6 +20,7 @@ public static class GameService
         var player2 = CreatePlayer(language, 2);
         Console.WriteLine();
 
+        // Автор исходного слова выбирается случайно; по правилам он ходит вторым.
         var sourceWordAuthor = Random.Shared.Next(2) == 0
             ? player1
             : player2;
@@ -40,6 +44,7 @@ public static class GameService
         return new Player(id, name);
     }
 
+    /// <summary>Запрашивает исходное слово, пока игрок не введёт корректное.</summary>
     private static string ReadSourceWord(Language language, Player author)
     {
         while (true)
@@ -53,11 +58,13 @@ public static class GameService
             }
             catch (ValidationException e)
             {
+                // Ошибка не завершает игру: показываем сообщение и запрашиваем слово снова.
                 ConsoleService.ShowError(language, e.Error);
             }
         }
     }
 
+    /// <summary>Принимает слова, пока время хода не закончится.</summary>
     private static void RunGameLoop(GameState state)
     {
         while (true)
@@ -74,8 +81,13 @@ public static class GameService
         }
     }
 
+    /// <summary>
+    /// Проводит один ход: запускает таймер и читает слово до истечения времени.
+    /// Возвращает null, если время вышло.
+    /// </summary>
     private static string? ReadWord(GameState state)
     {
+        // Дедлайн фиксируется на весь ход: неверные слова не сбрасывают и не продлевают время.
         var deadline = DateTime.UtcNow.AddSeconds(GameConstants.TurnSeconds);
 
         using var cancellationToken = new CancellationTokenSource();
@@ -84,6 +96,7 @@ public static class GameService
             AutoReset = false
         };
 
+        // По истечении времени отменяем токен, чтобы InputWord перестал ждать ввод.
         timer.Elapsed += (_, _) => cancellationToken.Cancel();
         timer.Start();
 
@@ -102,6 +115,7 @@ public static class GameService
             }
             catch (ValidationException e)
             {
+                // Неверное слово не завершает ход: показываем ошибку и продолжаем с тем же дедлайном.
                 ConsoleService.ShowError(state.Language, e.Error);
             }
         }
